@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api.js";
-import AuthShell from "../components/AuthShell.jsx";
+import AuthShell from "../components/Authshell.jsx";
 
 export default function Register() {
   const [form, setForm] = useState({ name: "", Age: "", email: "", password: "", height: "", weight: "" });
