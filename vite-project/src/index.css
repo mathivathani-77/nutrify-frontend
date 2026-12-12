@@ -193,3 +193,50 @@ main { max-width: 900px; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2rem) 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* =====================================================================
+   Defensive fixes (work without knowing your exact class names)
+   ===================================================================== */
+
+/* No sideways scrolling, and media can never outgrow its parent */
+html, body { overflow-x: hidden; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+
+/* Nav: links in a row with spacing (fixes "FoodsMy day") */
+nav { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; }
+nav a, nav button, nav .active {
+  text-decoration: none; padding: .5rem 1.1rem; border-radius: 999px;
+  font-size: .88rem; font-weight: 500; color: var(--muted);
+}
+nav a:hover { color: var(--ink); }
+nav a.active, nav a[aria-current="page"] { background: var(--card); color: var(--ink); font-weight: 600; }
+header:has(> nav) {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: .85rem clamp(1rem, 4vw, 2.5rem);
+}
+
+/* A card that is itself a <button> (it contains other elements) must not get
+   the black pill style — that is what produced the giant black shape */
+button:has(> *) {
+  background: var(--card); color: var(--ink); text-align: left;
+  border-radius: 22px; padding: 0; overflow: hidden; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; width: 100%; max-width: 100%;
+}
+button:has(> *):hover { background: var(--card); transform: translateY(-3px); }
+
+/* Filter chips (All / Fruits / Indian Dishes / Grains): light by default, black when selected */
+[class*="chip"], [class*="filter"] button, [class*="categor"] button, [class*="pill"], [class*="tab"] button {
+  background: var(--card); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--line);
+  padding: .55rem 1.1rem; font-size: .85rem; font-weight: 500; white-space: nowrap;
+}
+[class*="chip"]:hover, [class*="filter"] button:hover, [class*="categor"] button:hover { background: var(--field); }
+[class*="chip"][class*="active"], [class*="chip"][aria-pressed="true"],
+[class*="filter"] button[class*="active"], [class*="categor"] button[class*="active"],
+[class*="pill"][class*="active"], [class*="chip"][class*="selected"] {
+  background: var(--ink); color: #fff; box-shadow: none;
+}
+[class*="chip"]:not(button), [class*="filter"], [class*="categor"] { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* Food cards: capped image height, sane sizes */
+[class*="card"] img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+[class*="emoji"] { font-size: 2.4rem; line-height: 1; }
